@@ -1,0 +1,6 @@
+# Keep the WhatsApp engine files byte-identical to what build/patch_installed_engine.ps1 and build/updater embed
+# (their payloads are LF); without this, a Windows checkout with core.autocrlf=true converts them to CRLF.
+leadgen/wa_engine/*.js text eol=lf
+leadgen/wa_engine/*.mjs text eol=lf
+leadgen/wa_engine/*.json text eol=lf
+build/updater/* text eol=lf

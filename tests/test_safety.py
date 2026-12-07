@@ -160,7 +160,7 @@ def test_contact_history_window_across_projects_and_accounts(repo):
 
     # same phone, other project, other account, 5 days later: blocked at enqueue
     ft.t += 5 * 86400
-    c = enqueue(repo, [b], "whatsapp", body="hi")
+    c = enqueue(repo, [b], "whatsapp", body="hi", now=ft.t)
     assert c["queued"] == 0 and c["recently_contacted"] == 1
     plan = queue_view.plan_enqueue(repo, [b], "whatsapp", body="hi", now=ft.t)
     assert plan["counts"]["recently_contacted"] == 1 and plan["counts"]["queued"] == 0     # dry run mirrors enqueue
